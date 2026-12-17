@@ -1,0 +1,17 @@
+{
+  "name": "ForenSys — Suite Modular de Investigación Judicial y Análisis Forense",
+  "short_name": "ForenSys",
+  "description": "Ecosistema modular para investigación judicial, criminalística, visión artificial, análisis forense digital, balística 3D e inteligencia OSINT.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#05070A",
+  "theme_color": "#05070A",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

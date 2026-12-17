@@ -2,572 +2,1215 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ForenSys — Suite modular para investigación judicial</title>
-  <meta name="description" content="ForenSys es una suite modular para investigación judicial, criminalística, análisis digital, visión artificial, OSINT, georreferenciación y generación de reportes." />
-  <meta property="og:title" content="ForenSys Suite" />
-  <meta property="og:description" content="ForenSys es una suite modular para investigación judicial, criminalística, análisis digital, visión artificial, OSINT, georreferenciación y generación de reportes." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ForenSys — Suite Modular de Investigación Judicial y Análisis Forense</title>
+  <meta name="description" content="ForenSys es una suite modular para investigación judicial y criminalística que integra visión artificial, reconocimiento facial y vehicular, análisis forense digital, balística 3D, OSINT y georreferenciación." />
+  <meta name="author" content="Robinson Andrés González Quintero" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#05070A" />
+  <link rel="canonical" href="https://andresgonzalezdev444.github.io/ForenSys/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:site_name" content="ForenSys Suite" />
+  <meta property="og:title" content="ForenSys — Suite Modular de Investigación Judicial y Análisis Forense" />
+  <meta property="og:description" content="Dos plataformas y ocho módulos especializados en visión artificial, criminalística digital, balística 3D, inteligencia OSINT y generación de reportes periciales." />
+  <meta property="og:url" content="https://andresgonzalezdev444.github.io/ForenSys/" />
+  <meta property="og:image" content="https://andresgonzalezdev444.github.io/ForenSys/assets/media/og-forensys.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ForenSys — Suite modular para investigación judicial y análisis forense" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ForenSys — Suite Modular de Investigación Judicial y Análisis Forense" />
+  <meta name="twitter:description" content="Visión artificial, análisis de evidencia digital, balística 3D, OSINT y georreferenciación en una arquitectura modular." />
+  <meta name="twitter:image" content="https://andresgonzalezdev444.github.io/ForenSys/assets/media/og-forensys.jpg" />
+
+  <!-- Icons & Manifest -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
+
+  <!-- Performance: Preload LCP studio visual & Fonts -->
+  <link rel="preload" as="image" href="assets/media/hero-stage.webp" type="image/webp" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
   <link rel="stylesheet" href="style.css" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://andresgonzalezdev444.github.io/ForenSys/#website",
+        "url": "https://andresgonzalezdev444.github.io/ForenSys/",
+        "name": "ForenSys Suite",
+        "inLanguage": "es"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://andresgonzalezdev444.github.io/ForenSys/#software",
+        "name": "ForenSys Suite",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Windows, Linux, Cross-Platform",
+        "softwareVersion": "2.0",
+        "inLanguage": "es",
+        "description": "Suite modular para investigación judicial y análisis forense compuesta por ForenSys Vision y ForenSys Lab: reconocimiento facial, detección de placas, trazado de rutas, reportes periciales PDF, análisis EXIF, balística 3D y correlación OSINT.",
+        "url": "https://andresgonzalezdev444.github.io/ForenSys/",
+        "image": "https://andresgonzalezdev444.github.io/ForenSys/assets/media/og-forensys.jpg",
+        "author": {
+          "@type": "Person",
+          "name": "Robinson Andrés González Quintero",
+          "url": "https://andresgonzalezdev.me",
+          "sameAs": [
+            "https://github.com/AndresGonzalezDev444",
+            "https://www.linkedin.com/in/andres-gonzalez444"
+          ]
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
 
-  <!-- ══════════════════ NAVBAR ══════════════════ -->
-  <nav id="navbar" class="navbar">
-    <div class="nav-container">
-      <a href="#" class="nav-logo">
-        <span class="logo-bracket">[</span>ForenSys<span class="logo-bracket">]</span>
+  <!-- ══════════════════ HEADER / NAVIGATION ══════════════════ -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-wrap">
+      <a href="#inicio" class="brand-lockup" aria-label="ForenSys — Ir al inicio">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#0B111A" stroke="currentColor" stroke-opacity="0.22" />
+          <path d="M9 12.5C9 8.36 12.36 5 16.5 5C20.64 5 24 8.36 24 12.5" stroke="#5B9BD5" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.7" />
+          <path d="M11.5 24.5V10.5L14.3 7.8H23.2L21 11H15.2V14.8H20.8L18.8 17.8H15.2V22.2L11.5 24.5Z" fill="#F2F5F9" />
+        </svg>
+        <span class="brand-wordmark">FOREN<span class="brand-accent">SYS</span></span>
       </a>
-      <ul class="nav-links">
-        <li><a href="#hero">Inicio</a></li>
-        <li><a href="#ecosistema">Ecosistema</a></li>
-        <li><a href="#vision">Vision</a></li>
-        <li><a href="#lab">Lab</a></li>
-        <li><a href="#tecnologias">Tecnologías</a></li>
-        <li><a href="#flujo">Flujo</a></li>
-        <li><a href="#casos">Casos de uso</a></li>
-        <li><a href="#galeria">Galería</a></li>
-        <li><a href="#descargas" class="nav-cta">Repositorios</a></li>
-      </ul>
-      <button class="nav-hamburger" id="navHamburger" aria-label="Menú">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
 
-  <!-- ══════════════════ HERO ══════════════════ -->
-  <section id="hero" class="hero">
-    <div class="hero-bg">
-      <canvas id="particleCanvas"></canvas>
-      <div class="hero-grid-overlay"></div>
-    </div>
-    <div class="hero-content reveal">
-      <div class="hero-badge">
-        <span class="badge-dot"></span>
-        Prototipo académico con proyección tecnológica
-      </div>
-      <h1 class="hero-title">
-        <span class="title-suite">ForenSys</span>
-        <span class="title-sub">Suite modular para investigación judicial y análisis forense</span>
-      </h1>
-      <p class="hero-description">
-        Ecosistema tecnológico que integra visión artificial, análisis digital, inteligencia investigativa, georreferenciación y herramientas especializadas para apoyar procesos de identificación, análisis de evidencias, reconstrucción investigativa y generación de información pericial.
-      </p>
-      <div class="hero-cta">
-        <a href="#ecosistema" class="btn btn-primary">Explorar ForenSys</a>
-        <a href="#arquitectura" class="btn btn-ghost">Conocer la arquitectura</a>
-      </div>
-      <div class="hero-stats">
-        <div class="stat-item">
-          <span class="stat-value">2</span>
-          <span class="stat-label">Plataformas</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat-item">
-          <span class="stat-value">8</span>
-          <span class="stat-label">Aplicaciones</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat-item">
-          <span class="stat-value">Modular</span>
-          <span class="stat-label">Arquitectura</span>
-        </div>
-      </div>
-    </div>
-    <div class="hero-scroll-indicator">
-      <div class="scroll-line"></div>
-      <span>Scroll</span>
-    </div>
-  </section>
+      <nav class="primary-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="#vision">Vision</a></li>
+          <li><a href="#lab">Lab</a></li>
+          <li><a href="#demos">Demos</a></li>
+          <li><a href="#flujo">Metodología</a></li>
+          <li><a href="#arquitectura">Arquitectura</a></li>
+          <li><a href="#aplicabilidad">Aplicabilidad</a></li>
+        </ul>
+      </nav>
 
-  <!-- ══════════════════ QUÉ ES / ECOSISTEMA ══════════════════ -->
-  <section id="ecosistema" class="suite-section">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">EL ECOSISTEMA</span>
-        <h2>Un ecosistema. Múltiples capacidades.</h2>
-        <p>ForenSys organiza diferentes herramientas de análisis e investigación en dos plataformas principales, permitiendo abordar diferentes etapas de un proceso investigativo desde un mismo ecosistema tecnológico.</p>
+      <div class="nav-actions">
+        <a href="#repositorios" class="btn btn-nav">Repositorios</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Abrir menú de navegación"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
       </div>
-      
-      <div class="ecosystem-cards">
-        <div class="eco-card reveal">
-          <div class="eco-icon eco-vision">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z"/><path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Navegación móvil">
+      <a href="#inicio" class="mobile-link">Inicio</a>
+      <a href="#vision" class="mobile-link">ForenSys Vision</a>
+      <a href="#lab" class="mobile-link">ForenSys Lab</a>
+      <a href="#demos" class="mobile-link">Demos en operación</a>
+      <a href="#flujo" class="mobile-link">Metodología</a>
+      <a href="#arquitectura" class="mobile-link">Arquitectura y stack</a>
+      <a href="#aplicabilidad" class="mobile-link">Aplicabilidad</a>
+      <a href="#repositorios" class="mobile-link mobile-link--cta">Ver repositorios en GitHub</a>
+    </nav>
+  </div>
+
+  <main id="contenido">
+    <!-- ══════════════════ ACT I: KEYNOTE HERO ══════════════════ -->
+    <section id="inicio" class="hero" aria-labelledby="heroHeading">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img
+          src="assets/media/hero-stage.webp"
+          alt=""
+          width="1344"
+          height="756"
+          fetchpriority="high"
+          decoding="async"
+          class="hero-stage-img"
+        />
+        <div class="hero-vignette"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow" data-hero-enter="0">Suite ForenSys · Prototipo tecnológico e investigativo</p>
+          <h1 id="heroHeading" class="hero-title" data-hero-enter="1">
+            Inteligencia forense.<br />
+            <span class="hero-title-secondary">Precisión modular.</span>
+          </h1>
+          <p class="hero-lead" data-hero-enter="2">
+            Ecosistema de software para investigación judicial y criminalística que unifica visión artificial,
+            evidencia digital, simulación balística 3D, inteligencia OSINT y generación de reportes periciales.
+          </p>
+          <div class="hero-actions" data-hero-enter="3">
+            <a href="#vision" class="btn btn-primary">Explorar plataformas</a>
+            <a href="#demos" class="btn btn-secondary">Ver demostración real</a>
           </div>
-          <h3>ForenSys Vision</h3>
-          <p class="eco-desc">Plataforma orientada al análisis visual, identificación y apoyo a la investigación operativa.</p>
-          <ul class="eco-list">
-            <li><strong>Reconocimiento Facial:</strong> Detección y comparación de rostros mediante visión artificial.</li>
-            <li><strong>Reconocimiento de Placas:</strong> Detección y lectura de placas vehiculares.</li>
-            <li><strong>Trazador de Rutas:</strong> Mapa interactivo para representar ubicaciones y posibles trayectorias.</li>
-            <li><strong>Reporte Pericial:</strong> Generación de documentación PDF a partir de información y resultados del análisis.</li>
-          </ul>
         </div>
-        
-        <div class="eco-card reveal">
-          <div class="eco-icon eco-lab">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.75 3.104v5.714a2.25 2.25 0 0 1-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 0 1 4.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15M14.25 3.104c.251.023.501.05.75.082M19.8 15a2.25 2.25 0 0 1 .45 2.789l-1.68 2.223c-.66.879-1.644 1.488-2.73 1.488H8.16c-1.086 0-2.07-.609-2.73-1.488L3.75 17.789A2.25 2.25 0 0 1 4.2 15m15.6 0-4.512-4.5a9 9 0 0 0-6.176 0L4.2 15"/></svg>
-          </div>
-          <h3>ForenSys Lab</h3>
-          <p class="eco-desc">Plataforma orientada al análisis forense, investigación digital y herramientas especializadas.</p>
-          <ul class="eco-list">
-            <li><strong>ForenSys Mobile / Cloud:</strong> Extensión del ecosistema para trabajo desde dispositivos móviles.</li>
-            <li><strong>Cyber & MetaInspect:</strong> Análisis de imágenes, metadatos y EXIF.</li>
-            <li><strong>Ballistics 3D:</strong> Simulación y representación tridimensional de trayectorias de proyectiles.</li>
-            <li><strong>OSINT & NetTracker:</strong> Investigación mediante fuentes abiertas y correlación de información pública.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ══════════════════ APLICACIONES - VISION ══════════════════ -->
-  <section id="vision" class="apps-section vision-bg">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">APLICACIONES FORENSYS</span>
-        <h2>ForenSys Vision</h2>
-        <p>Inteligencia visual para identificación y análisis operativo.</p>
-      </div>
-      
-      <div class="app-grid">
-        <div class="app-card reveal">
-          <div class="app-header">
-            <div class="app-icon vision-text">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        <!-- Keynote Interactive Hardware Showcase -->
+        <div class="hero-showcase" id="heroShowcase" data-hero-enter="4">
+          <div class="device-frame">
+            <div class="device-topbar">
+              <div class="device-status">
+                <span class="status-led" aria-hidden="true"></span>
+                <span class="mono-meta" id="heroStageLabel">EXP-01 · FORENSYS LAB — SISTEMA AFIS BIOMÉTRICO</span>
+              </div>
+              <div class="stage-switcher" role="tablist" aria-label="Vistas previas del ecosistema ForenSys">
+                <button type="button" class="stage-pill is-active" role="tab" aria-selected="true" data-stage="0">Lab · AFIS</button>
+                <button type="button" class="stage-pill" role="tab" aria-selected="false" data-stage="1">Vision · Facial</button>
+                <button type="button" class="stage-pill" role="tab" aria-selected="false" data-stage="2">Ballistics 3D</button>
+                <button type="button" class="stage-pill" role="tab" aria-selected="false" data-stage="3">Rutas Geo</button>
+              </div>
             </div>
-            <div class="app-badge badge-impl">Implementado</div>
-          </div>
-          <h4 class="app-title vision-text">Reconocimiento Facial</h4>
-          <span class="app-cat">Visión Artificial</span>
-          <p class="app-desc">Detección y comparación facial mediante técnicas de visión artificial, orientadas al apoyo de procesos de identificación.</p>
-        </div>
-        
-        <div class="app-card reveal">
-          <div class="app-header">
-            <div class="app-icon vision-text">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a2 2 0 0 0-1.6-.8H8.3a2 2 0 0 0-1.6.8L4 11l-5.16.86a1 1 0 0 0-.84.99V16h3m10 0a2 2 0 1 0-4 0m4 0a2 2 0 1 1-4 0m-5 0a2 2 0 1 0-4 0m4 0a2 2 0 1 1-4 0"/></svg>
+
+            <div class="device-viewport">
+              <span class="reticle reticle--tl" aria-hidden="true"></span>
+              <span class="reticle reticle--tr" aria-hidden="true"></span>
+              <span class="reticle reticle--bl" aria-hidden="true"></span>
+              <span class="reticle reticle--br" aria-hidden="true"></span>
+
+              <img
+                src="assets/media/lab-afis-panel.webp"
+                alt="Panel de cotejo dactilar AFIS y módulos centrales de ForenSys Lab"
+                width="1600"
+                height="933"
+                fetchpriority="high"
+                decoding="async"
+                class="stage-slide is-active"
+                data-slide="0"
+              />
+              <img
+                src="assets/media/vision-facial.webp"
+                alt="Detección y alerta biométrica en tiempo real en ForenSys Vision"
+                width="1440"
+                height="541"
+                loading="lazy"
+                decoding="async"
+                class="stage-slide"
+                data-slide="1"
+              />
+              <img
+                src="assets/media/lab-ballistics3d.webp"
+                alt="Simulación tridimensional de trayectoria balística en ForenSys Ballistics 3D"
+                width="818"
+                height="544"
+                loading="lazy"
+                decoding="async"
+                class="stage-slide"
+                data-slide="2"
+              />
+              <img
+                src="assets/media/vision-rutas.webp"
+                alt="Trazador de rutas forense sobre cartografía interactiva"
+                width="1085"
+                height="624"
+                loading="lazy"
+                decoding="async"
+                class="stage-slide"
+                data-slide="3"
+              />
             </div>
-            <div class="app-badge badge-proto">Prototipo</div>
           </div>
-          <h4 class="app-title vision-text">Reconocimiento de Placas</h4>
-          <span class="app-cat">Visión Artificial / OCR</span>
-          <p class="app-desc">Detección de vehículos y procesamiento de placas mediante visión artificial y reconocimiento de caracteres (YOLO + OCR).</p>
-        </div>
-        
-        <div class="app-card reveal">
-          <div class="app-header">
-            <div class="app-icon vision-text">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></svg>
+
+          <dl class="hero-specs" aria-label="Resumen de capacidades del ecosistema">
+            <div class="spec-cell">
+              <dt>Plataformas integradas</dt>
+              <dd class="mono-num">02</dd>
             </div>
-            <div class="app-badge badge-proto">Prototipo</div>
-          </div>
-          <h4 class="app-title vision-text">Trazador de Rutas</h4>
-          <span class="app-cat">Geoespacial</span>
-          <p class="app-desc">Visualización cartográfica de ubicaciones y posibles recorridos para apoyar la reconstrucción de trayectorias investigativas.</p>
-        </div>
-        
-        <div class="app-card reveal">
-          <div class="app-header">
-            <div class="app-icon vision-text">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <div class="spec-cell">
+              <dt>Módulos especializados</dt>
+              <dd class="mono-num">08</dd>
             </div>
-            <div class="app-badge badge-impl">Implementado</div>
-          </div>
-          <h4 class="app-title vision-text">Reporte Pericial</h4>
-          <span class="app-cat">Documentación</span>
-          <p class="app-desc">Consolidación de resultados y generación de informes PDF estructurados a partir de la información procesada.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════ APLICACIONES - LAB ══════════════════ -->
-  <section id="lab" class="apps-section lab-bg">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">APLICACIONES FORENSYS</span>
-        <h2>ForenSys Lab</h2>
-        <p>Análisis forense, investigación digital y simulación especializada.</p>
-      </div>
-      
-      <div class="app-grid">
-        <div class="app-card reveal">
-          <div class="app-header">
-            <div class="app-icon lab-text">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+            <div class="spec-cell">
+              <dt>Despliegue y diseño</dt>
+              <dd class="mono-num">Modular</dd>
             </div>
-            <div class="app-badge badge-dev">En desarrollo</div>
-          </div>
-          <h4 class="app-title lab-text">Mobile / Cloud</h4>
-          <span class="app-cat">Movilidad</span>
-          <p class="app-desc">Extensión del ecosistema para trabajo desde dispositivos móviles y sincronización según las capacidades implementadas.</p>
+          </dl>
         </div>
-        
-        <div class="app-card reveal">
-          <div class="app-header">
-            <div class="app-icon lab-text">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/></svg>
+      </div>
+    </section>
+
+    <!-- ══════════════════ ACT II: FORENSYS VISION (PINNED KEYNOTE) ══════════════════ -->
+    <section id="vision" class="section section--obsidian" aria-labelledby="visionHeading">
+      <div class="container">
+        <div class="section-intro section-intro--split" data-reveal>
+          <div class="intro-main">
+            <div class="platform-badge">
+              <img
+                src="assets/media/brand-vision.webp"
+                alt="Emblema ForenSys Vision"
+                width="208"
+                height="181"
+                loading="lazy"
+                decoding="async"
+                class="platform-emblem"
+              />
+              <span class="eyebrow">Plataforma 01 · Análisis Operativo</span>
             </div>
-            <div class="app-badge badge-impl">Implementado</div>
+            <h2 id="visionHeading" class="section-title">ForenSys Vision</h2>
           </div>
-          <h4 class="app-title lab-text">Cyber & MetaInspect</h4>
-          <span class="app-cat">Investigación Digital</span>
-          <p class="app-desc">Análisis de imágenes, metadatos técnicos y datos EXIF para apoyar el examen de evidencia digital.</p>
+          <p class="section-lead">
+            Inteligencia visual orientada a la identificación biométrica en vivo, lectura vehicular automatizada,
+            reconstrucción geoespacial de desplazamientos y documentación pericial estructurada.
+          </p>
         </div>
-        
-        <div class="app-card reveal">
-          <div class="app-header">
-            <div class="app-icon lab-text">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+
+        <div class="vision-stage" id="visionStage">
+          <!-- Left column: interactive + scroll-synced module index -->
+          <div class="vision-chapters" role="tablist" aria-label="Módulos de ForenSys Vision">
+            <article class="chapter-card is-active" data-vision-index="0">
+              <button type="button" class="chapter-trigger" role="tab" aria-selected="true" aria-controls="visionFrame0">
+                <div class="chapter-meta">
+                  <span class="mono-index">01 / VISION</span>
+                  <span class="status-tag status-tag--ready">Implementado</span>
+                </div>
+                <h3 class="chapter-title">Reconocimiento Facial</h3>
+                <p class="chapter-desc">
+                  Detección y cotejo biométrico de rostros en tiempo real sobre cámaras locales o flujos RTSP
+                  mediante OpenCV y FaceDetectorYN (YuNet), generando alertas inmediatas para el operador.
+                </p>
+                <span class="chapter-tech">Visión Artificial · OpenCV · YuNet</span>
+              </button>
+            </article>
+
+            <article class="chapter-card" data-vision-index="1">
+              <button type="button" class="chapter-trigger" role="tab" aria-selected="false" aria-controls="visionFrame1">
+                <div class="chapter-meta">
+                  <span class="mono-index">02 / VISION</span>
+                  <span class="status-tag status-tag--proto">Prototipo</span>
+                </div>
+                <h3 class="chapter-title">Reconocimiento de Placas</h3>
+                <p class="chapter-desc">
+                  Identificación de vehículos y extracción óptica de matrículas mediante modelos de detección
+                  profunda (YOLO) combinados con reconocimiento de caracteres (OCR) desde el centro de monitoreo.
+                </p>
+                <span class="chapter-tech">Visión Artificial · YOLO · OCR</span>
+              </button>
+            </article>
+
+            <article class="chapter-card" data-vision-index="2">
+              <button type="button" class="chapter-trigger" role="tab" aria-selected="false" aria-controls="visionFrame2">
+                <div class="chapter-meta">
+                  <span class="mono-index">03 / VISION</span>
+                  <span class="status-tag status-tag--proto">Prototipo</span>
+                </div>
+                <h3 class="chapter-title">Trazador de Rutas</h3>
+                <p class="chapter-desc">
+                  Cartografía forense interactiva para geo-ubicar hallazgos, comparar rutas alternativas y
+                  reconstruir trayectorias posibles por tipo de vía sobre capas Leaflet y OpenStreetMap.
+                </p>
+                <span class="chapter-tech">Geoespacial · Leaflet · Folium</span>
+              </button>
+            </article>
+
+            <article class="chapter-card" data-vision-index="3">
+              <button type="button" class="chapter-trigger" role="tab" aria-selected="false" aria-controls="visionFrame3">
+                <div class="chapter-meta">
+                  <span class="mono-index">04 / VISION</span>
+                  <span class="status-tag status-tag--ready">Implementado</span>
+                </div>
+                <h3 class="chapter-title">Reporte Pericial PDF</h3>
+                <p class="chapter-desc">
+                  Consolidación automática de capturas, registros de coincidencia, marcas temporales y metadatos
+                  técnicos en documentos PDF estructurados listos para revisión y archivo del expediente.
+                </p>
+                <span class="chapter-tech">Documentación Forense · Exportación PDF</span>
+              </button>
+            </article>
+          </div>
+
+          <!-- Right column: Sticky Apple-style media viewport -->
+          <div class="vision-monitor-col">
+            <div class="vision-monitor">
+              <div class="monitor-header">
+                <span class="mono-meta" id="visionMonitorCode">EXP-V01 · BIOMETRÍA EN TIEMPO REAL</span>
+                <button type="button" class="icon-btn" id="visionExpandBtn" aria-label="Ampliar vista en pantalla completa">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                  </svg>
+                  <span>Ampliar</span>
+                </button>
+              </div>
+
+              <div class="monitor-screen">
+                <figure id="visionFrame0" class="monitor-panel is-active" data-vision-panel="0" data-lightbox-src="assets/media/vision-facial.webp" data-lightbox-caption="ForenSys Vision — Reconocimiento facial en tiempo real">
+                  <img
+                    src="assets/media/vision-facial.webp"
+                    alt="Captura real del módulo de reconocimiento facial de ForenSys Vision detectando un objetivo en cámara"
+                    width="1440"
+                    height="541"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+
+                <figure id="visionFrame1" class="monitor-panel" data-vision-panel="1" data-lightbox-src="assets/media/vision-control.webp" data-lightbox-caption="ForenSys Vision — Centro de Control y Monitoreo">
+                  <img
+                    src="assets/media/vision-control.webp"
+                    alt="Centro de Control y Monitoreo de ForenSys Vision con selector de fuente de video y escáner"
+                    width="1440"
+                    height="712"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+
+                <figure id="visionFrame2" class="monitor-panel" data-vision-panel="2" data-lightbox-src="assets/media/vision-rutas.webp" data-lightbox-caption="ForenSys Vision — Trazador de Rutas Forense">
+                  <img
+                    src="assets/media/vision-rutas.webp"
+                    alt="Mapa oscuro interactivo del Trazador de Rutas Forense con coordenadas y trayectorias alternativas"
+                    width="1085"
+                    height="624"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+
+                <!-- Real structured HTML preview for Reporte Pericial PDF -->
+                <div id="visionFrame3" class="monitor-panel monitor-panel--dossier" data-vision-panel="3">
+                  <div class="dossier-sheet" aria-label="Vista previa estructural de un Reporte Pericial generado por ForenSys">
+                    <div class="dossier-head">
+                      <div>
+                        <span class="dossier-kicker">FORENSYS VISION · INFORME PERICIAL</span>
+                        <p class="dossier-id">EXPEDIENTE #FS-2026-0418</p>
+                      </div>
+                      <span class="dossier-stamp">PDF / VERIFICADO</span>
+                    </div>
+                    <div class="dossier-grid">
+                      <div class="dossier-block">
+                        <span class="dossier-label">Módulo origen</span>
+                        <strong>Vision · Biometría &amp; Rutas</strong>
+                      </div>
+                      <div class="dossier-block">
+                        <span class="dossier-label">Integridad SHA-256</span>
+                        <code class="dossier-hash">7c9e2d8f…4a8e910b</code>
+                      </div>
+                      <div class="dossier-block">
+                        <span class="dossier-label">Evidencias adjuntas</span>
+                        <strong>04 capturas · 02 trayectorias</strong>
+                      </div>
+                      <div class="dossier-block">
+                        <span class="dossier-label">Validación requerida</span>
+                        <strong>Revisión de perito competente</strong>
+                      </div>
+                    </div>
+                    <div class="dossier-rows">
+                      <div class="dossier-row">
+                        <span>01. Registro biométrico y fotograma de referencia</span>
+                        <span class="dossier-ok">Adjunto</span>
+                      </div>
+                      <div class="dossier-row">
+                        <span>02. Coordenadas geoespaciales y matriz de recorridos</span>
+                        <span class="dossier-ok">Adjunto</span>
+                      </div>
+                      <div class="dossier-row">
+                        <span>03. Metadatos de captura, sello de hora y cadena de custodia</span>
+                        <span class="dossier-ok">Sellado</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="app-badge badge-impl">Implementado</div>
           </div>
-          <h4 class="app-title lab-text">Ballistics 3D</h4>
-          <span class="app-cat">Simulación 3D</span>
-          <p class="app-desc">Entorno de simulación y representación tridimensional de trayectorias de proyectiles.</p>
         </div>
-        
-        <div class="app-card reveal">
-          <div class="app-header">
-            <div class="app-icon lab-text">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
+      </div>
+    </section>
+
+    <!-- ══════════════════ ACT III: FORENSYS LAB (ASYMMETRIC WORKBENCH) ══════════════════ -->
+    <section id="lab" class="section section--slate" aria-labelledby="labHeading">
+      <div class="container">
+        <div class="section-intro section-intro--split" data-reveal>
+          <div class="intro-main">
+            <div class="platform-badge">
+              <img
+                src="assets/media/brand-lab.webp"
+                alt="Emblema ForenSys Lab"
+                width="246"
+                height="216"
+                loading="lazy"
+                decoding="async"
+                class="platform-emblem"
+              />
+              <span class="eyebrow">Plataforma 02 · Laboratorio Digital</span>
             </div>
-            <div class="app-badge badge-impl">Implementado</div>
+            <h2 id="labHeading" class="section-title">ForenSys Lab</h2>
           </div>
-          <h4 class="app-title lab-text">OSINT & NetTracker</h4>
-          <span class="app-cat">Inteligencia</span>
-          <p class="app-desc">Investigación mediante fuentes abiertas para localizar y correlacionar información disponible públicamente.</p>
+          <p class="section-lead">
+            Entorno especializado para inspección de evidencia digital, simulación balística tridimensional,
+            inteligencia de fuentes abiertas y despliegue móvil en campo.
+          </p>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ══════════════════ FLUJO DE INVESTIGACIÓN ══════════════════ -->
-  <section id="flujo" class="flow-section">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">METODOLOGÍA</span>
-        <h2>Del hallazgo al análisis</h2>
-        <p>ForenSys conecta las etapas de una investigación, permitiendo un flujo de trabajo integral desde la captura de la evidencia hasta la generación de reportes periciales.</p>
-      </div>
-      
-      <div class="flow-diagram reveal">
-        <div class="flow-node">Evidencia</div>
-        <div class="flow-arrow">↓</div>
-        <div class="flow-node">Captura / Recolección</div>
-        <div class="flow-arrow">↓</div>
-        <div class="flow-node node-vision">ForenSys Vision</div>
-        <div class="flow-arrow">↓</div>
-        <div class="flow-node">Identificación / Vehículo / Ubicación</div>
-        <div class="flow-arrow">↓</div>
-        <div class="flow-node node-lab">ForenSys Lab</div>
-        <div class="flow-arrow">↓</div>
-        <div class="flow-node">Análisis Digital / OSINT / Simulación</div>
-        <div class="flow-arrow">↓</div>
-        <div class="flow-node">Correlación de Información</div>
-        <div class="flow-arrow">↓</div>
-        <div class="flow-node node-report">Reporte Pericial</div>
-        <div class="flow-arrow">↓</div>
-        <div class="flow-node node-human">Análisis Humano</div>
-      </div>
-      
-      <div class="disclaimer-block reveal">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-        <p><strong>ForenSys es una herramienta de apoyo.</strong> Sus resultados deben ser interpretados y verificados por personal competente y no sustituyen el criterio profesional del investigador o perito.</p>
-      </div>
-    </div>
-  </section>
+        <!-- Flagship Featured Workbench Panel -->
+        <article class="lab-hero-feature" data-reveal>
+          <div class="lab-hero-media">
+            <button
+              type="button"
+              class="media-zoom-trigger"
+              data-lightbox-src="assets/media/lab-afis-panel.webp"
+              data-lightbox-caption="ForenSys Lab — Centro de Control Forense y Cotejo Dactilar AFIS"
+              aria-label="Ampliar interfaz del Centro de Control Forense de ForenSys Lab"
+            >
+              <img
+                src="assets/media/lab-afis-panel.webp"
+                alt="Dashboard ForenSys Lab v2.0 mostrando el módulo AFIS de cotejo de huella dactilar y acceso a la suite de herramientas"
+                width="1600"
+                height="933"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+          </div>
+          <div class="lab-hero-body">
+            <span class="mono-index">CONSOLA UNIFICADA · LAB OS</span>
+            <h3>Centro de control forense en una sola superficie</h3>
+            <p>
+              Centraliza el cotejo biométrico, la gestión de casos activos, el historial de evidencias y el lanzamiento
+              directo de cada herramienta pericial bajo un flujo consistente y auditable.
+            </p>
+            <ul class="precision-list">
+              <li>Cotejo comparativo de minucias y calidad de muestra dactilar</li>
+              <li>Acceso directo a módulos de metadatos, OSINT, balística y movilidad</li>
+              <li>Registro cronológico de actividad por caso e investigador</li>
+            </ul>
+          </div>
+        </article>
 
-  <!-- ══════════════════ ARQUITECTURA VISUAL ══════════════════ -->
-  <section id="arquitectura" class="dashboard-section">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">ESTRUCTURA</span>
-        <h2>Arquitectura del ecosistema</h2>
-        <p>Organización modular interna del software.</p>
-      </div>
-      <div class="terminal-wrapper reveal">
-        <div class="terminal-bar">
-          <div class="terminal-dots">
-            <span class="t-dot t-red"></span>
-            <span class="t-dot t-yellow"></span>
-            <span class="t-dot t-green"></span>
-          </div>
-          <span class="terminal-title">forensys_architecture — tree</span>
-        </div>
-        <div class="terminal-body tree-body">
-<pre><code>[ FORENSYS CORE ]
-│
-├── <span class="vision-text">VISION</span>
-│   ├── FACE
-│   ├── LPR
-│   ├── ROUTES
-│   └── REPORTS
-│
-└── <span class="lab-text">LAB</span>
-    ├── MOBILE
-    ├── METAINSPECT
-    ├── BALLISTICS
-    └── OSINT</code></pre>
-        </div>
-      </div>
-    </div>
-  </section>
+        <!-- Asymmetric 4-Module Interactive Showcase -->
+        <div class="lab-modules-grid">
+          <article class="lab-card" data-reveal>
+            <div class="lab-card-media">
+              <button
+                type="button"
+                class="media-zoom-trigger"
+                data-lightbox-src="assets/media/lab-metainspect.webp"
+                data-lightbox-caption="ForenSys Cyber & MetaInspect — Análisis de metadatos EXIF y hashes"
+                aria-label="Ampliar vista de ForenSys Cyber y MetaInspect"
+              >
+                <img
+                  src="assets/media/lab-metainspect.webp"
+                  alt="Interfaz de ForenSys Cyber y MetaInspect mostrando metadatos EXIF, ubicación GPS, huella criptográfica SHA-256 y vista hexadecimal"
+                  width="811"
+                  height="540"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+            </div>
+            <div class="lab-card-body">
+              <div class="chapter-meta">
+                <span class="mono-index">01 / LAB · EVIDENCIA DIGITAL</span>
+                <span class="status-tag status-tag--ready">Implementado</span>
+              </div>
+              <h3>Cyber &amp; MetaInspect</h3>
+              <p>
+                Extracción de metadatos EXIF, XMP e IPTC, verificación de integridad mediante hashes MD5/SHA-256 e
+                inspección técnica de imágenes y archivos digitales.
+              </p>
+            </div>
+          </article>
 
-  <!-- ══════════════════ TECNOLOGÍAS ══════════════════ -->
-  <section id="tecnologias" class="tech-section">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">TECNOLOGÍA</span>
-        <h2>Tecnologías</h2>
-        <p>Herramientas, librerías y frameworks que sustentan el ecosistema ForenSys de manera eficiente.</p>
-      </div>
-      <div class="tech-grid">
-        <div class="tech-card reveal">
-          <div class="tech-logo tech-logo--cv">CV</div>
-          <h4>Visión Artificial</h4>
-          <p>Uso de <code>OpenCV</code> para procesamiento general de imágenes, detector <code>YuNet</code> (FaceDetectorYN) para análisis de rostros y modelos de detección orientados a vehículos.</p>
-        </div>
-        <div class="tech-card reveal">
-          <div class="tech-logo tech-logo--ai">AI</div>
-          <h4>IA / OCR</h4>
-          <p>Modelos de aprendizaje profundo preentrenados y reconocimiento óptico de caracteres para extracción de textos de placas vehiculares.</p>
-        </div>
-        <div class="tech-card reveal">
-          <div class="tech-logo tech-logo--fa">Py</div>
-          <h4>Backend & API</h4>
-          <p>Desarrollado en <code>Python</code>, utilizando <code>FastAPI</code> para exponer servicios y endpoints en los módulos que requieren comunicación tipo REST.</p>
-        </div>
-        <div class="tech-card reveal">
-          <div class="tech-logo tech-logo--db">DB</div>
-          <h4>Datos</h4>
-          <p>Persistencia ligera y portable mediante <code>SQLite</code> y <code>SQLAlchemy</code> para la gestión local de registros en las aplicaciones.</p>
-        </div>
-        <div class="tech-card reveal">
-          <div class="tech-logo tech-logo--sec">ID</div>
-          <h4>Investigación Digital</h4>
-          <p>Integración de herramientas forenses estándar como <code>ExifTool</code> para metadatos y librerías basadas en metodologías como <code>Sherlock</code> para búsquedas OSINT.</p>
-        </div>
-        <div class="tech-card reveal">
-          <div class="tech-logo tech-logo--map">Geo</div>
-          <h4>Geoespacial</h4>
-          <p>Frameworks de renderizado de mapas interactivos como <code>Folium</code> y <code>Leaflet</code> para el Trazador de Rutas.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+          <article class="lab-card" data-reveal>
+            <div class="lab-card-media">
+              <button
+                type="button"
+                class="media-zoom-trigger"
+                data-lightbox-src="assets/media/lab-ballistics3d.webp"
+                data-lightbox-caption="ForenSys Ballistics 3D — Simulación de trayectorias de proyectiles"
+                aria-label="Ampliar vista de ForenSys Ballistics 3D"
+              >
+                <img
+                  src="assets/media/lab-ballistics3d.webp"
+                  alt="Entorno de ForenSys Ballistics 3D con reconstrucción de trayectoria de proyectil, perfil de altura y vista de planta"
+                  width="818"
+                  height="544"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+            </div>
+            <div class="lab-card-body">
+              <div class="chapter-meta">
+                <span class="mono-index">02 / LAB · SIMULACIÓN 3D</span>
+                <span class="status-tag status-tag--ready">Implementado</span>
+              </div>
+              <h3>Ballistics 3D</h3>
+              <p>
+                Reconstrucción tridimensional de disparos y trayectorias considerando calibre, velocidad inicial,
+                ángulos de entrada e impacto y gráficos de perfil balístico.
+              </p>
+            </div>
+          </article>
 
-  <!-- ══════════════════ CASOS DE USO / USUARIOS ══════════════════ -->
-  <section id="casos" class="users-section">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">APLICABILIDAD</span>
-        <h2>¿Dónde puede utilizarse?</h2>
-        <p>Entornos e instituciones orientados al uso de la suite como apoyo técnico, educativo o investigativo.</p>
-      </div>
-      
-      <div class="users-grid">
-        <div class="user-card reveal">
-          <span class="user-icon user-icon-img"><img src="/imagenes/logo-policiaNacional.png" alt="Policía Nacional" style="height:48px; width:auto; margin:0 auto;" /></span>
-          <h4>Policía Nacional</h4>
-        </div>
-        <div class="user-card reveal">
-          <span class="user-icon user-icon-img"><img src="/imagenes/CTI-logo.png" alt="CTI" style="height:48px; width:auto; margin:0 auto;" /></span>
-          <h4>CTI</h4>
-        </div>
-        <div class="user-card reveal">
-          <span class="user-icon user-icon-img"><img src="/imagenes/DIJIN-logo.png" alt="DIJIN" style="height:48px; width:auto; margin:0 auto;" /></span>
-          <h4>DIJIN</h4>
-        </div>
-        <div class="user-card reveal">
-          <span class="user-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><line x1="5.52" x2="18.48" y1="16" y2="16"/></svg>
-          </span>
-          <h4>Laboratorios de Criminalística</h4>
-        </div>
-        <div class="user-card reveal">
-          <span class="user-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
-          </span>
-          <h4>Laboratorios de Informática Forense</h4>
-        </div>
-        <div class="user-card reveal">
-          <span class="user-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-          </span>
-          <h4>Instituciones Educativas</h4>
-        </div>
-        <div class="user-card reveal">
-          <span class="user-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v10l-6 8h18l-6-8V2"/><path d="M7 2h10"/><path d="M15 8H9"/></svg>
-          </span>
-          <h4>Centros de Investigación</h4>
-        </div>
-        <div class="user-card reveal">
-          <span class="user-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>
-          </span>
-          <h4>Empresas Privadas de Seguridad</h4>
-        </div>
-      </div>
+          <article class="lab-card" data-reveal>
+            <div class="lab-card-media">
+              <button
+                type="button"
+                class="media-zoom-trigger"
+                data-lightbox-src="assets/media/lab-osint.webp"
+                data-lightbox-caption="ForenSys OSINT & NetTracker — Correlación de fuentes abiertas"
+                aria-label="Ampliar vista de ForenSys OSINT y NetTracker"
+              >
+                <img
+                  src="assets/media/lab-osint.webp"
+                  alt="Dashboard de ForenSys OSINT y NetTracker con grafo de relaciones de dominios, direcciones IP y fuentes públicas"
+                  width="813"
+                  height="542"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+            </div>
+            <div class="lab-card-body">
+              <div class="chapter-meta">
+                <span class="mono-index">03 / LAB · CIBERINTELIGENCIA</span>
+                <span class="status-tag status-tag--ready">Implementado</span>
+              </div>
+              <h3>OSINT &amp; NetTracker</h3>
+              <p>
+                Recolección y correlación estructurada de fuentes abiertas, grafos de entidades, dominios,
+                infraestructura de red y registros disponibles públicamente.
+              </p>
+            </div>
+          </article>
 
-      <div class="use-cases-list mt-12 reveal">
-        <h3 class="mb-6 text-center text-xl font-bold">Casos de Uso</h3>
-        <div class="use-cases-container">
-          <div class="use-case-item"><strong>Identificación:</strong> Reconocimiento facial.</div>
-          <div class="use-case-item"><strong>Análisis vehicular:</strong> Reconocimiento de placas.</div>
-          <div class="use-case-item"><strong>Reconstrucción:</strong> Análisis de ubicaciones y trayectorias.</div>
-          <div class="use-case-item"><strong>Evidencia digital:</strong> Metadatos e imágenes.</div>
-          <div class="use-case-item"><strong>Investigación digital:</strong> Inteligencia de fuentes abiertas (OSINT).</div>
-          <div class="use-case-item"><strong>Análisis especializado:</strong> Simulación de balística 3D.</div>
-          <div class="use-case-item"><strong>Documentación:</strong> Generación de reportes periciales PDF.</div>
-          <div class="use-case-item"><strong>Movilidad:</strong> Operación desde dispositivos soportados.</div>
+          <article class="lab-card" data-reveal>
+            <div class="lab-card-media">
+              <button
+                type="button"
+                class="media-zoom-trigger"
+                data-lightbox-src="assets/media/lab-mobile.webp"
+                data-lightbox-caption="ForenSys Mobile / Cloud — Extensión táctica en campo"
+                aria-label="Ampliar vista de ForenSys Mobile y Cloud"
+              >
+                <img
+                  src="assets/media/lab-mobile.webp"
+                  alt="Aplicación móvil ForenSys Mobile mostrando escaneo biométrico facial en vivo en campo"
+                  width="804"
+                  height="535"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+            </div>
+            <div class="lab-card-body">
+              <div class="chapter-meta">
+                <span class="mono-index">04 / LAB · MOVILIDAD</span>
+                <span class="status-tag status-tag--dev">En desarrollo</span>
+              </div>
+              <h3>Mobile / Cloud</h3>
+              <p>
+                Extensión móvil del ecosistema diseñada para captura, verificación biométrica en terreno y
+                sincronización controlada con la consola central.
+              </p>
+            </div>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ══════════════════ GALERÍA ══════════════════ -->
-  <section id="galeria" class="gallery-section">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">GALERÍA</span>
-        <h2>ForenSys en Acción</h2>
-        <p>Capturas de pantalla del ecosistema.</p>
-      </div>
-      <div class="gallery-tabs reveal">
-        <button class="tab-btn tab-active" data-tab="vision">Vision</button>
-        <button class="tab-btn" data-tab="lab">Lab</button>
-        <button class="tab-btn" data-tab="video">Demos</button>
-      </div>
-      <div class="gallery-grid" id="galleryVision"></div>
-      <div class="gallery-grid hidden" id="galleryLab"></div>
-      <div class="gallery-grid hidden" id="galleryVideo"></div>
-    </div>
-  </section>
+    <!-- ══════════════════ ACT IV: LIVE DEMO THEATER & GALLERY ══════════════════ -->
+    <section id="demos" class="section section--obsidian" aria-labelledby="demosHeading">
+      <div class="container">
+        <div class="section-intro section-intro--center" data-reveal>
+          <span class="eyebrow">Evidencia visual · Sistema real</span>
+          <h2 id="demosHeading" class="section-title">ForenSys en operación</h2>
+          <p class="section-lead">
+            Demostración grabada de ForenSys Vision V1 procesando un flujo RTSP en tiempo real y archivo interactivo de
+            capturas de ambos entornos.
+          </p>
+        </div>
 
-  <!-- ══════════════════ DESCARGAS ══════════════════ -->
-  <section id="descargas" class="download-section">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">REPOSITORIOS</span>
-        <h2>Acceso al Proyecto</h2>
-        <p>Código fuente de los proyectos principales.</p>
-      </div>
-      <div class="download-grid">
-        <div class="download-card reveal">
-          <div class="download-icon download-icon--vision">
-            <img src="/imagenes/forensys-vision.png" alt="ForenSys Vision" />
+        <!-- Cinema Video Theater -->
+        <div class="cinema-frame" data-reveal>
+          <div class="cinema-bar">
+            <span class="mono-meta">DEMO-01 · FORENSYS VISION V1 · CÁMARA IP / RTSP EN VIVO</span>
+            <span class="mono-meta">127.0.0.1:8000</span>
           </div>
-          <div class="download-info">
-            <h3>ForenSys Vision</h3>
-            <span class="download-version">Plataforma Base</span>
-          </div>
-          <div class="download-buttons">
-            <a href="https://github.com/AndresGonzalezDev444/ForenSys-Vision" target="_blank" class="btn btn-github">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-              Código / Repositorio
-            </a>
+          <div class="cinema-stage">
+            <video
+              id="demoVideo"
+              class="cinema-video"
+              src="imagenes/video.mp4"
+              poster="assets/media/demo-video-poster.webp"
+              controls
+              playsinline
+              preload="metadata"
+              width="832"
+              height="464"
+            >
+              Tu navegador no soporta reproducción de video HTML5.
+            </video>
           </div>
         </div>
-        <div class="download-card reveal">
-          <div class="download-icon download-icon--lab">
-            <img src="/imagenes/forensys-lab.png" alt="ForenSys Lab" />
-          </div>
-          <div class="download-info">
-            <h3>ForenSys Lab</h3>
-            <span class="download-version">Plataforma Base</span>
-          </div>
-          <div class="download-buttons">
-            <a href="https://github.com/AndresGonzalezDev444/ForenSys-Lab" target="_blank" class="btn btn-github">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-              Código / Repositorio
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ══════════════════ CREADOR ══════════════════ -->
-  <section id="creador" class="creator-section">
-    <div class="container">
-      <div class="creator-card reveal">
-        <div class="creator-avatar">
-          <div class="avatar-ring">
-            <img src="/imagenes/perfil01.webp" alt="Robinson Andrés González Quintero" style="border-radius: 50%; width: 100%; height: 100%; object-fit: cover;" />
+        <!-- Curated Interactive Capture Strip -->
+        <div class="archive-header" data-reveal>
+          <h3>Archivo de capturas</h3>
+          <div class="filter-pills" role="tablist" aria-label="Filtrar capturas por plataforma">
+            <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-filter="all">Todas (8)</button>
+            <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="vision">Vision (3)</button>
+            <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="lab">Lab (5)</button>
           </div>
         </div>
-        <div class="creator-info">
-          <span class="creator-tag">Desarrollado por</span>
-          <h3>Robinson Andrés González Quintero</h3>
-          <p>Desarrollador de software y entusiasta de la ciberseguridad, enfocado en crear soluciones tecnológicas aplicadas a la investigación y el análisis.</p>
-          <div class="creator-links">
-            <a href="https://github.com/AndresGonzalezDev444" target="_blank" class="creator-link" id="link-github" aria-label="GitHub">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-              GitHub
-            </a>
-            <a href="https://www.linkedin.com/in/andres-gonzalez444" target="_blank" class="creator-link" id="link-linkedin" aria-label="LinkedIn">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-              LinkedIn
-            </a>
-            <a href="https://andresgonzalezdev.me" target="_blank" class="creator-link" id="link-website" aria-label="Sitio web personal">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm7.93 9h-3.18c-.07-2.07-.45-4.02-1.08-5.52A8.03 8.03 0 0 1 19.93 11zM12 4.07c.9 1.29 1.53 3.55 1.64 6.93h-3.28C10.47 7.62 11.1 5.36 12 4.07zM4.07 11a8.03 8.03 0 0 1 4.26-5.52C7.7 6.98 7.32 8.93 7.25 11H4.07zm0 2h3.18c.07 2.07.45 4.02 1.08 5.52A8.03 8.03 0 0 1 4.07 13zM12 19.93c-.9-1.29-1.53-3.55-1.64-6.93h3.28c-.11 3.38-.74 5.64-1.64 6.93zM15.67 18.52c.63-1.5 1.01-3.45 1.08-5.52h3.18a8.03 8.03 0 0 1-4.26 5.52z"/></svg>
-              Website
-            </a>
-          </div>
-        </div>
-        <div class="creator-project">
-          <div class="project-label">Proyecto</div>
-          <div class="project-name">ForenSys Suite</div>
-          <div class="project-context">Prototipo Tecnológico e Investigativo</div>
+
+        <div class="archive-grid" id="archiveGrid">
+          <!-- Populated cleanly from structured JS data so Lightbox index stays 1:1 synced -->
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- ══════════════════ ACT V: STUDIO-WHITE METHODOLOGY CHAPTER ══════════════════ -->
+    <section id="flujo" class="section section--paper" aria-labelledby="flujoHeading">
+      <div class="container">
+        <div class="editorial-split" data-reveal>
+          <div class="editorial-copy">
+            <span class="eyebrow eyebrow--light">Metodología investigativa</span>
+            <h2 id="flujoHeading" class="section-title section-title--dark">Del hallazgo al dictamen pericial</h2>
+            <p class="section-lead section-lead--dark">
+              Cada módulo de ForenSys se encadena en una secuencia reproducible que acompaña al investigador desde el
+              levantamiento inicial de evidencia hasta la consolidación documental del caso.
+            </p>
+          </div>
+          <div class="editorial-visual">
+            <img
+              src="assets/media/forensic-optics.webp"
+              alt="Instrumentación óptica de precisión: lente forense, calibrador vernier de acero y retícula milimétrica de vidrio sobre superficie blanca de laboratorio"
+              width="1344"
+              height="756"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+
+        <!-- Scroll-drawn 5-Step Forensic Pipeline -->
+        <div class="pipeline" id="forensicPipeline">
+          <svg class="pipeline-rail" viewBox="0 0 1000 4" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="0" y1="2" x2="1000" y2="2" class="pipeline-track" />
+            <line x1="0" y1="2" x2="1000" y2="2" class="pipeline-fill" id="pipelineFill" />
+          </svg>
+
+          <ol class="pipeline-steps">
+            <li class="pipeline-step" data-step>
+              <span class="step-num">01</span>
+              <h3>Captura de evidencia</h3>
+              <p>Recolección de imágenes, flujos de video, archivos digitales o coordenadas del hecho investigado.</p>
+            </li>
+            <li class="pipeline-step" data-step>
+              <span class="step-num">02</span>
+              <h3>ForenSys Vision</h3>
+              <p>Identificación biométrica facial, reconocimiento vehicular (LPR) y trazado cartográfico de rutas.</p>
+            </li>
+            <li class="pipeline-step" data-step>
+              <span class="step-num">03</span>
+              <h3>ForenSys Lab</h3>
+              <p>Examen de metadatos EXIF, correlación de fuentes abiertas OSINT y simulación balística 3D.</p>
+            </li>
+            <li class="pipeline-step" data-step>
+              <span class="step-num">04</span>
+              <h3>Reporte pericial</h3>
+              <p>Correlación de hallazgos y generación de documentación técnica PDF estructurada y trazable.</p>
+            </li>
+            <li class="pipeline-step" data-step>
+              <span class="step-num">05</span>
+              <h3>Análisis humano</h3>
+              <p>Verificación, interpretación crítica y dictamen final bajo responsabilidad del investigador o perito.</p>
+            </li>
+          </ol>
+        </div>
+
+        <aside class="evidentiary-notice" aria-label="Aviso técnico sobre criterio pericial" data-reveal>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5" />
+            <path d="M12 8v5M12 16.5h.01" stroke-linecap="round" />
+          </svg>
+          <p>
+            <strong>ForenSys es una herramienta de apoyo técnico.</strong> Sus resultados deben ser interpretados y
+            verificados por personal competente y no sustituyen el criterio profesional del investigador ni del perito.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ══════════════════ ACT VI: ARCHITECTURE & TECH SPECS ══════════════════ -->
+    <section id="arquitectura" class="section section--obsidian" aria-labelledby="arquitecturaHeading">
+      <div class="container">
+        <div class="section-intro section-intro--split" data-reveal>
+          <div class="intro-main">
+            <span class="eyebrow">Ingeniería de sistema</span>
+            <h2 id="arquitecturaHeading" class="section-title">Arquitectura modular</h2>
+          </div>
+          <p class="section-lead">
+            Núcleo desacoplado que separa los motores de visión operativa y laboratorio forense, permitiendo desplegar
+            cada módulo de forma independiente o integrada.
+          </p>
+        </div>
+
+        <!-- Interactive Architectural Topology Schematic -->
+        <div class="arch-schematic" id="archSchematic" data-reveal>
+          <div class="arch-canvas">
+            <div class="arch-core-col">
+              <div class="arch-node arch-node--core is-highlighted" data-arch-node="core" tabindex="0">
+                <span class="node-code">CORE</span>
+                <strong>ForenSys Core</strong>
+                <span class="node-sub">Orquestación · API REST · Persistencia</span>
+              </div>
+            </div>
+
+            <div class="arch-branches">
+              <div class="arch-branch" data-branch="vision">
+                <div class="arch-branch-head">
+                  <span class="branch-dot branch-dot--vision" aria-hidden="true"></span>
+                  <strong>FORENSYS VISION</strong>
+                  <span class="mono-meta">Operación Visual</span>
+                </div>
+                <div class="arch-leaves">
+                  <button type="button" class="arch-leaf" data-arch-info="Detección y comparación facial en vivo sobre OpenCV y YuNet (FaceDetectorYN).">
+                    <span class="leaf-id">FACE</span>
+                    <span class="leaf-name">Reconocimiento Facial</span>
+                  </button>
+                  <button type="button" class="arch-leaf" data-arch-info="Detección vehicular y lectura óptica de placas integrando YOLO y OCR.">
+                    <span class="leaf-id">LPR</span>
+                    <span class="leaf-name">Lectura de Placas</span>
+                  </button>
+                  <button type="button" class="arch-leaf" data-arch-info="Reconstrucción de trayectorias y puntos de interés sobre Leaflet y Folium.">
+                    <span class="leaf-id">ROUTES</span>
+                    <span class="leaf-name">Trazador de Rutas</span>
+                  </button>
+                  <button type="button" class="arch-leaf" data-arch-info="Compilación de evidencia y resultados en documentos PDF periciales.">
+                    <span class="leaf-id">REPORTS</span>
+                    <span class="leaf-name">Reportes Periciales</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="arch-branch" data-branch="lab">
+                <div class="arch-branch-head">
+                  <span class="branch-dot branch-dot--lab" aria-hidden="true"></span>
+                  <strong>FORENSYS LAB</strong>
+                  <span class="mono-meta">Laboratorio Digital</span>
+                </div>
+                <div class="arch-leaves">
+                  <button type="button" class="arch-leaf" data-arch-info="Inspección de imágenes, metadatos EXIF/XMP e integridad criptográfica con ExifTool.">
+                    <span class="leaf-id">METAINSPECT</span>
+                    <span class="leaf-name">Cyber &amp; MetaInspect</span>
+                  </button>
+                  <button type="button" class="arch-leaf" data-arch-info="Simulación física tridimensional de trayectorias, ángulos e impactos de proyectiles.">
+                    <span class="leaf-id">BALLISTICS</span>
+                    <span class="leaf-name">Ballistics 3D</span>
+                  </button>
+                  <button type="button" class="arch-leaf" data-arch-info="Búsqueda en fuentes abiertas y correlación de entidades basada en metodologías OSINT.">
+                    <span class="leaf-id">OSINT</span>
+                    <span class="leaf-name">OSINT &amp; NetTracker</span>
+                  </button>
+                  <button type="button" class="arch-leaf" data-arch-info="Extensión móvil en desarrollo para captura y verificación táctica en terreno.">
+                    <span class="leaf-id">MOBILE</span>
+                    <span class="leaf-name">Mobile / Cloud</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="arch-readout" aria-live="polite">
+            <span class="mono-index">ESPECIFICACIÓN DEL MÓDULO</span>
+            <p id="archReadoutText">Selecciona cualquier nodo de la arquitectura para inspeccionar su función dentro del ecosistema.</p>
+          </div>
+        </div>
+
+        <!-- Apple-Style Technical Specifications Table/Grid -->
+        <div id="tecnologias" class="specs-block" data-reveal>
+          <div class="specs-header">
+            <span class="eyebrow">Stack técnico</span>
+            <h3>Tecnologías base</h3>
+          </div>
+
+          <div class="specs-grid">
+            <div class="spec-row">
+              <div class="spec-cat">
+                <span class="mono-index">01</span>
+                <h4>Visión Artificial</h4>
+              </div>
+              <p class="spec-desc">Procesamiento de imagen y video con detección facial en tiempo real y localización vehicular.</p>
+              <div class="spec-tags">
+                <code>OpenCV</code>
+                <code>YuNet</code>
+              </div>
+            </div>
+
+            <div class="spec-row">
+              <div class="spec-cat">
+                <span class="mono-index">02</span>
+                <h4>IA y OCR</h4>
+              </div>
+              <p class="spec-desc">Modelos de aprendizaje profundo preentrenados y reconocimiento óptico para matrículas.</p>
+              <div class="spec-tags">
+                <code>YOLO</code>
+                <code>OCR</code>
+              </div>
+            </div>
+
+            <div class="spec-row">
+              <div class="spec-cat">
+                <span class="mono-index">03</span>
+                <h4>Backend y API</h4>
+              </div>
+              <p class="spec-desc">Servicios modulares de alto rendimiento y endpoints REST para comunicación entre componentes.</p>
+              <div class="spec-tags">
+                <code>Python</code>
+                <code>FastAPI</code>
+              </div>
+            </div>
+
+            <div class="spec-row">
+              <div class="spec-cat">
+                <span class="mono-index">04</span>
+                <h4>Persistencia de Datos</h4>
+              </div>
+              <p class="spec-desc">Almacenamiento local ligero, auditable y portable para expedientes y registros operativos.</p>
+              <div class="spec-tags">
+                <code>SQLite</code>
+                <code>SQLAlchemy</code>
+              </div>
+            </div>
+
+            <div class="spec-row">
+              <div class="spec-cat">
+                <span class="mono-index">05</span>
+                <h4>Investigación Digital</h4>
+              </div>
+              <p class="spec-desc">Auditoría profunda de metadatos técnicos y rastreo de perfiles en fuentes abiertas.</p>
+              <div class="spec-tags">
+                <code>ExifTool</code>
+                <code>Sherlock</code>
+              </div>
+            </div>
+
+            <div class="spec-row">
+              <div class="spec-cat">
+                <span class="mono-index">06</span>
+                <h4>Cartografía Geoespacial</h4>
+              </div>
+              <p class="spec-desc">Renderizado interactivo de mapas, marcadores y análisis visual de recorridos.</p>
+              <div class="spec-tags">
+                <code>Leaflet</code>
+                <code>Folium</code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ ACT VII: APPLICABILITY, REPOS & CREATOR ══════════════════ -->
+    <section id="aplicabilidad" class="section section--slate" aria-labelledby="aplicabilidadHeading">
+      <div class="container">
+        <div class="section-intro section-intro--split" data-reveal>
+          <div class="intro-main">
+            <span class="eyebrow">Entornos de aplicación</span>
+            <h2 id="aplicabilidadHeading" class="section-title">Diseñado para contextos de rigor técnico</h2>
+          </div>
+          <p class="section-lead">
+            Orientado a instituciones investigativas, laboratorios forenses, espacios académicos y equipos técnicos
+            que requieran prototipos modulares de análisis.
+          </p>
+        </div>
+
+        <div class="institutions-grid" data-reveal>
+          <div class="inst-card">
+            <div class="inst-emblem inst-emblem--photo">
+              <img src="assets/media/inst-policia.webp" alt="Emblema Policía Nacional" width="240" height="240" loading="lazy" decoding="async" />
+            </div>
+            <h3>Policía Nacional</h3>
+            <p>Apoyo técnico en identificación operativa y reconstrucción de casos.</p>
+          </div>
+
+          <div class="inst-card">
+            <div class="inst-emblem inst-emblem--photo">
+              <img src="assets/media/inst-cti.webp" alt="Emblema Cuerpo Técnico de Investigación CTI" width="200" height="138" loading="lazy" decoding="async" />
+            </div>
+            <h3>CTI</h3>
+            <p>Soporte modular para procesos de investigación judicial y peritaje.</p>
+          </div>
+
+          <div class="inst-card">
+            <div class="inst-emblem inst-emblem--photo">
+              <img src="assets/media/inst-dijin.webp" alt="Emblema DIJIN" width="240" height="240" loading="lazy" decoding="async" />
+            </div>
+            <h3>DIJIN</h3>
+            <p>Integración de visión artificial, georreferenciación e inteligencia digital.</p>
+          </div>
+
+          <div class="inst-card">
+            <div class="inst-emblem" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M9 3h6M10 3v6.5L5.2 18a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3L14 9.5V3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Laboratorios de Criminalística</h3>
+            <p>Simulación balística 3D, cotejo biométrico y documentación pericial.</p>
+          </div>
+
+          <div class="inst-card">
+            <div class="inst-emblem" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="4" width="18" height="12" rx="2" />
+                <path d="M8 20h8M12 16v4" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Informática Forense</h3>
+            <p>Inspección de metadatos EXIF, hashes criptográficos y evidencia digital.</p>
+          </div>
+
+          <div class="inst-card">
+            <div class="inst-emblem" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M22 10 12 5 2 10l10 5 10-5Z" stroke-linejoin="round" />
+                <path d="M6 12v5c3 2.5 9 2.5 12 0v-5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Instituciones Educativas</h3>
+            <p>Formación práctica en ciberseguridad, criminalística y ciencia forense.</p>
+          </div>
+
+          <div class="inst-card">
+            <div class="inst-emblem" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Centros de Investigación</h3>
+            <p>Experimentación con visión por computador, OSINT y visualización analítica.</p>
+          </div>
+
+          <div class="inst-card">
+            <div class="inst-emblem" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 3 5 6v6c0 5 3.5 8 7 9 3.5-1 7-4 7-9V6l-7-3Z" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Seguridad Privada</h3>
+            <p>Monitoreo inteligente, control de accesos y trazabilidad documental.</p>
+          </div>
+        </div>
+
+        <!-- Open Source Repositories -->
+        <div id="repositorios" class="repos-section" data-reveal>
+          <div class="section-intro section-intro--center">
+            <span class="eyebrow">Código abierto</span>
+            <h2 class="section-title">Acceso a los repositorios</h2>
+            <p class="section-lead">Explora la implementación, arquitectura y documentación técnica de ambas plataformas directamente en GitHub.</p>
+          </div>
+
+          <div class="repos-grid">
+            <article class="repo-card">
+              <div class="repo-brand">
+                <img src="assets/media/brand-vision.webp" alt="Logo ForenSys Vision" width="208" height="181" loading="lazy" decoding="async" />
+              </div>
+              <div class="repo-body">
+                <span class="mono-index">PLATAFORMA BASE · PYTHON / OPENCV</span>
+                <h3>ForenSys Vision</h3>
+                <p>Reconocimiento facial en vivo, detección de placas, trazador geoespacial y generación de reportes PDF.</p>
+                <a
+                  href="https://github.com/AndresGonzalezDev444/ForenSys-Vision"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary"
+                >
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.79-.26.79-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.69.8.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12Z" />
+                  </svg>
+                  Ver ForenSys Vision
+                </a>
+              </div>
+            </article>
+
+            <article class="repo-card">
+              <div class="repo-brand">
+                <img src="assets/media/brand-lab.webp" alt="Logo ForenSys Lab" width="246" height="216" loading="lazy" decoding="async" />
+              </div>
+              <div class="repo-body">
+                <span class="mono-index">PLATAFORMA BASE · FORENSICS / 3D / OSINT</span>
+                <h3>ForenSys Lab</h3>
+                <p>Consola AFIS, inspección de metadatos EXIF, simulación Ballistics 3D, OSINT &amp; NetTracker y extensión móvil.</p>
+                <a
+                  href="https://github.com/AndresGonzalezDev444/ForenSys-Lab"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary"
+                >
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.79-.26.79-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.69.8.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12Z" />
+                  </svg>
+                  Ver ForenSys Lab
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Creator / Author Editorial Card -->
+        <article id="creador" class="creator-panel" data-reveal>
+          <div class="creator-photo">
+            <img
+              src="assets/media/creator-avatar.webp"
+              alt="Retrato de Robinson Andrés González Quintero, desarrollador de ForenSys"
+              width="480"
+              height="480"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="creator-content">
+            <span class="eyebrow">Autor del proyecto</span>
+            <h3>Robinson Andrés González Quintero</h3>
+            <p>
+              Desarrollador de software y entusiasta de la ciberseguridad, enfocado en diseñar y construir soluciones
+              tecnológicas aplicadas a la investigación digital, la criminalística y el análisis de evidencia.
+            </p>
+            <div class="creator-links">
+              <a href="https://github.com/AndresGonzalezDev444" target="_blank" rel="noopener noreferrer" class="creator-pill">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.79-.26.79-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.69.8.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12Z" />
+                </svg>
+                GitHub
+              </a>
+              <a href="https://www.linkedin.com/in/andres-gonzalez444" target="_blank" rel="noopener noreferrer" class="creator-pill">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" />
+                </svg>
+                LinkedIn
+              </a>
+              <a href="https://andresgonzalezdev.me" target="_blank" rel="noopener noreferrer" class="creator-pill">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9.5" />
+                  <path d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 4 9.5 14.5 14.5 0 0 1-4 9.5 14.5 14.5 0 0 1-4-9.5 14.5 14.5 0 0 1 4-9.5Z" />
+                </svg>
+                andresgonzalezdev.me
+              </a>
+            </div>
+          </div>
+          <div class="creator-meta">
+            <span class="mono-index">PROYECTO</span>
+            <strong>ForenSys Suite</strong>
+            <span>Prototipo tecnológico e investigativo</span>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
 
   <!-- ══════════════════ FOOTER ══════════════════ -->
-  <footer class="footer">
+  <footer class="site-footer">
     <div class="container">
-      <div class="footer-top">
+      <div class="footer-grid">
         <div class="footer-brand">
-          <span class="footer-logo"><span class="logo-bracket">[</span>ForenSys<span class="logo-bracket">]</span></span>
-          <p>Suite modular para investigación judicial y análisis forense. Prototipo de base tecnológica.</p>
+          <a href="#inicio" class="brand-lockup">
+            <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true">
+              <rect width="32" height="32" rx="7" fill="#0B111A" stroke="currentColor" stroke-opacity="0.22" />
+              <path d="M9 12.5C9 8.36 12.36 5 16.5 5C20.64 5 24 8.36 24 12.5" stroke="#5B9BD5" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.7" />
+              <path d="M11.5 24.5V10.5L14.3 7.8H23.2L21 11H15.2V14.8H20.8L18.8 17.8H15.2V22.2L11.5 24.5Z" fill="#F2F5F9" />
+            </svg>
+            <span class="brand-wordmark">FOREN<span class="brand-accent">SYS</span></span>
+          </a>
+          <p class="footer-desc">
+            Suite modular para investigación judicial, criminalística y análisis forense digital. Prototipo de base
+            tecnológica.
+          </p>
         </div>
-        <div class="footer-links-group">
-          <h5>Plataformas</h5>
-          <a href="#vision">ForenSys Vision</a>
-          <a href="#lab">ForenSys Lab</a>
-          <a href="#descargas">Repositorios</a>
+
+        <div class="footer-col">
+          <p class="footer-heading">Plataformas</p>
+          <ul>
+            <li><a href="#vision">ForenSys Vision</a></li>
+            <li><a href="#lab">ForenSys Lab</a></li>
+            <li><a href="#demos">Demos y capturas</a></li>
+          </ul>
         </div>
-        <div class="footer-links-group">
-          <h5>Documentación</h5>
-          <a href="#ecosistema">Ecosistema</a>
-          <a href="#tecnologias">Stack Técnico</a>
-          <a href="#creador">Desarrollador</a>
+
+        <div class="footer-col">
+          <p class="footer-heading">Documentación</p>
+          <ul>
+            <li><a href="#flujo">Metodología</a></li>
+            <li><a href="#arquitectura">Arquitectura</a></li>
+            <li><a href="#tecnologias">Stack técnico</a></li>
+          </ul>
         </div>
-        <div class="footer-links-group">
-          <h5>Recursos</h5>
-          <a href="https://github.com/AndresGonzalezDev444/ForenSys-Vision" target="_blank">Vision en GitHub</a>
-          <a href="https://github.com/AndresGonzalezDev444/ForenSys-Lab" target="_blank">Lab en GitHub</a>
+
+        <div class="footer-col">
+          <p class="footer-heading">Código fuente</p>
+          <ul>
+            <li><a href="https://github.com/AndresGonzalezDev444/ForenSys-Vision" target="_blank" rel="noopener noreferrer">Vision en GitHub</a></li>
+            <li><a href="https://github.com/AndresGonzalezDev444/ForenSys-Lab" target="_blank" rel="noopener noreferrer">Lab en GitHub</a></li>
+            <li><a href="#creador">Sobre el autor</a></li>
+          </ul>
         </div>
       </div>
+
       <div class="footer-bottom">
-        <span>© 2026 ForenSys — Robinson Andrés González Quintero.</span>
-        <span class="footer-disclaimer">Para uso académico, investigativo y en entornos debidamente autorizados.</span>
+        <p>© 2026 ForenSys — Robinson Andrés González Quintero.</p>
+        <p class="footer-note">Para uso académico, investigativo y en entornos debidamente autorizados.</p>
       </div>
     </div>
   </footer>
 
-  <!-- Lightbox -->
-  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Visualizador de imagen">
-    <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar">✕</button>
-    <img id="lightboxImg" src="" alt="Vista previa detallada" />
+  <!-- Accessible Media Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" hidden>
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-panel">
+      <div class="lightbox-topbar">
+        <p id="lightboxCaption" class="lightbox-caption"></p>
+        <div class="lightbox-controls">
+          <span class="mono-meta" id="lightboxCounter">1 / 8</span>
+          <button type="button" class="lightbox-btn" id="lightboxPrev" aria-label="Imagen anterior">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m15 18-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <button type="button" class="lightbox-btn" id="lightboxNext" aria-label="Imagen siguiente">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 18 6-6-6-6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <button type="button" class="lightbox-btn" id="lightboxClose" aria-label="Cerrar visor">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" stroke-linecap="round" /></svg>
+          </button>
+        </div>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightboxImg" alt="" />
+      </div>
+    </div>
   </div>
 
-  <script src="main.js"></script>
+  <!-- GSAP + ScrollTrigger (deferred, graceful fallback built into main.js) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script defer src="main.js"></script>
 </body>
 </html>

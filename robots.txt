@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://andresgonzalezdev444.github.io/ForenSys/sitemap.xml
